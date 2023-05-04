@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{obra.nombre}}/{{tramo.nombre}}/{{codLosa}}</ion-title>
+    <ion-title slot="end">
+          {{usuario.user.name}}
+   
+   </ion-title> 
+  </ion-toolbar>
+</ion-header>
+<ion-content>
+  <ion-list lines="inset">
+ 
+  <ion-item [routerLink]="['/losa-datos',codLosa,'Superior']">
+   <ion-label>Losa Superior</ion-label>
+ </ion-item>
+ <ion-item [routerLink]="['/losa-datos',codLosa,'Medio']">
+   <ion-label>Losa Medio</ion-label>
+ </ion-item>
+ <ion-item [routerLink]="['/losa-datos',codLosa,'Inferior']">
+   <ion-label >Losa Inferior</ion-label>
+ </ion-item>
+ <ion-item (click)="toggleSubMenu()">
+  Pilotes<ion-icon name="caret-down-outline"></ion-icon>
+</ion-item>
+<ion-item *ngIf="showSubMenu" [routerLink]="['/pilotes',codLosa,'derecho']">
+  Margen Derecho
+</ion-item>
+<ion-item *ngIf="showSubMenu">
+  Margen Izquierdo
+</ion-item>
+<ion-item *ngIf="showSubMenu">
+  Ramal Derecho
+</ion-item>
+<ion-item *ngIf="showSubMenu">
+  Ramal Izquierdo
+</ion-item>
+
+</ion-list>
+
+</ion-content>
+
+
+

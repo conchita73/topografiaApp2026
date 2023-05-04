@@ -1,0 +1,120 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{pilote.numPilote}}/{{pilote.margen}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">
+        <ion-icon slot="start" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content >
+  <ion-grid>
+     <ion-row class="titulo_col">
+      <ion-col size="4" class="titulo">Diametro</ion-col>
+      <ion-col size="4" class="titulo">PK</ion-col>
+      <ion-col size="4" class="titulo">Distancia</ion-col>
+      
+     </ion-row>
+     <ion-row >
+      <ion-col size="4" class="titulo">{{pilote.diametro}}</ion-col>
+      <ion-col size="4" class="titulo">{{pilote.pk}}</ion-col>
+      <ion-col size="4" class="titulo">{{pilote.distancia}}</ion-col>
+     
+     </ion-row>
+  </ion-grid>
+  <ion-grid>
+    <ion-row class="titulo_col">
+      <ion-col col-12 class="titulo">Emplazamiento</ion-col>
+    </ion-row> 
+    <ion-row class="titulo_col">
+      <ion-col size="4" class="titulo">x-Proyecto</ion-col>
+      <ion-col size="4" class="titulo">X-terreno</ion-col>
+      <ion-col size="4" class="titulo">Diferencia</ion-col>
+      
+     </ion-row>
+     <ion-row >
+      <ion-col size="4" class="titulo">{{pilote.xproyecto}}</ion-col>
+      <ion-col size="4" class="titulo">{{pilote.xterreno}}</ion-col>
+      <ion-col size="4" class="titulo">{{pilote.xproyecto-pilote.xterreno}}</ion-col>
+     
+     </ion-row>
+
+ 
+    <ion-row class="titulo_col">
+      <ion-col size="4" class="titulo">Y-Proyecto</ion-col>
+      <ion-col size="4" class="titulo">Y-terreno</ion-col>
+      <ion-col size="4" class="titulo">Diferencia</ion-col>
+      
+     </ion-row>
+     <ion-row >
+      <ion-col size="4" class="titulo">{{pilote.yproyecto}}</ion-col>
+      <ion-col size="4" class="titulo">{{pilote.yterreno}}</ion-col>
+      <ion-col size="4" class="titulo">{{pilote.yproyecto-pilote.yterreno}}</ion-col>
+     
+     </ion-row>
+
+  </ion-grid>
+  <ion-grid>
+    <ion-row class="titulo_col">
+      <ion-col col-12 class="titulo">Fundacion</ion-col>
+    </ion-row> 
+    <ion-row class="titulo_col">
+      <ion-col size="4" class="titulo">F-Proyecto</ion-col>
+      <ion-col size="4" class="titulo">F-terreno</ion-col>
+      <ion-col size="4" class="titulo">Diferencia</ion-col>
+      
+     </ion-row>
+     <ion-row >
+      <ion-col size="4" class="titulo">{{pilote.fundacionpro}}</ion-col>
+      <ion-col size="4" class="titulo">{{pilote.fundacion}}</ion-col>
+      <ion-col size="4" class="titulo">{{pilote.fundacionpro-pilote.fundacion}}</ion-col>
+     
+     </ion-row>
+     </ion-grid>
+     <ion-grid>
+      <ion-row class="titulo_col">
+        <ion-col col-12 class="titulo">Coronacion</ion-col>
+      </ion-row> 
+      <ion-row class="titulo_col">
+        <ion-col size="4" class="titulo">C-Proyecto</ion-col>
+        <ion-col size="4" class="titulo">C-terreno</ion-col>
+        <ion-col size="4" class="titulo">Diferencia</ion-col>
+        
+       </ion-row>
+       <ion-row >
+        <ion-col size="4" class="titulo">{{pilote.coronacionpro}}</ion-col>
+        <ion-col size="4" class="titulo">{{pilote.coronacion}}</ion-col>
+        <ion-col size="4" class="titulo">{{pilote.coronacionpro-pilote.coronacion}}</ion-col>
+       
+       </ion-row>
+       </ion-grid>
+       <ion-grid>
+        
+        <ion-row class="titulo_col">
+          <ion-col size="6" class="titulo">Altura</ion-col>
+          <ion-col size="6" class="titulo">Medicion</ion-col>
+          
+          
+         </ion-row>
+         <ion-row >
+          <ion-col size="6" class="titulo">{{pilote.altura}}</ion-col>
+          <ion-col size="6" class="titulo">{{pilote.medicion}}</ion-col>
+          
+         
+         </ion-row>
+         </ion-grid>
+         <ion-grid>
+        
+          <ion-row class="titulo_col">
+            <ion-col col-12 class="titulo">Observaciones</ion-col>
+          </ion-row> 
+           <ion-row >
+            <ion-col size="12" class="titulo">{{pilote.observaciones}}</ion-col>
+           
+            
+           
+           </ion-row>
+           </ion-grid>
+           <ion-button expand="block" (click)="openEditModal()">Edit</ion-button>
+</ion-content>     

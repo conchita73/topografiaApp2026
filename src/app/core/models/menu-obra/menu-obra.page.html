@@ -1,0 +1,47 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+    <ion-title>{{nombre}}</ion-title>
+   <ion-title slot="end">
+          {{usuario.user.name}}
+   
+   </ion-title> 
+  </ion-toolbar>
+</ion-header>
+
+
+<ion-content>
+   <ion-list lines="inset">
+   
+            
+      <ion-item (click)="toggleSubMenu()">
+        Tramos<ion-icon name="caret-down-outline"></ion-icon>
+      </ion-item>
+      <ion-item [routerLink]="['/tramo',tramo.id]" *ngFor="let tramo of tramos$ | async" [hidden]="!showSubMenu">
+        {{tramo.nombre}}
+      </ion-item>
+          <ion-item>
+      <ion-label>Paisajes</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label [routerLink]="['/planos',id]" >Planos</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label>Servicios Afectados</ion-label>
+    </ion-item>
+   
+       <ion-item (click)="toggleSubMenu2()">
+        Aparatos<ion-icon name="caret-down-outline"></ion-icon>
+      </ion-item>
+      <ion-item *ngIf="showSubMenu2">
+        Nivel
+      </ion-item>
+      <ion-item *ngIf="showSubMenu2">
+        Estación
+      </ion-item>
+  
+   </ion-list>
+
+</ion-content>

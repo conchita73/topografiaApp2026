@@ -1,0 +1,52 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{obra.nombre}}/{{tramo.nombre}}/{{codLosa}}</ion-title>
+    <ion-title slot="end">
+          {{usuario.user.name}}
+   
+   </ion-title> 
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-content>
+    <ion-list lines="inset">
+   
+      <ion-item>
+       <ion-label>Pilotes Margen {{margen}}</ion-label>
+       
+     </ion-item>
+     </ion-list>
+     
+     <ion-list>
+      <ion-card *ngFor= "let pilote of pilotes$|async">
+       <ion-grid fixed>
+        <ion-row>
+            <ion-col size="6" >
+           <ion-card-content>
+             <ion-text>
+               <ion-card-title> Num-Pilote {{pilote.numPilote}} </ion-card-title>
+             </ion-text>
+            </ion-card-content>
+   
+         </ion-col>
+         <ion-col size="6">
+          <ion-card-content>
+          <ion-icon name="eye-outline" size="large" (click)="openDetailPilote(pilote)"></ion-icon>
+          
+        </ion-card-content>
+      </ion-col>
+        </ion-row>
+       </ion-grid>
+      </ion-card>
+    </ion-list>
+   
+  
+  </ion-content>
+  
+
+</ion-content>

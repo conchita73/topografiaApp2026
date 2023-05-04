@@ -1,0 +1,115 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{losa.codLosa}}/{{losa.parte}}/pk{{linealosa.pk}}</ion-title>
+    <ion-buttons slot="end">
+      <ion-button (click)="closeModal()">
+        <ion-icon slot="start" name="close"></ion-icon>
+      </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+<ion-content >
+  <ion-grid>
+     <ion-row class="titulo_col">
+      <ion-col size="2" class="titulo">PK</ion-col>
+      <ion-col size="3" class="titulo">Crasante</ion-col>
+      <ion-col size="3" class="titulo">PeralteMI</ion-col>
+      <ion-col size="4" class="titulo">PeralteMD</ion-col>
+     </ion-row>
+     <ion-row >
+      <ion-col size="2" class="titulo">{{linealosa.pk}}</ion-col>
+      <ion-col size="3" class="titulo">{{linealosa.crasante}}</ion-col>
+      <ion-col size="3" class="titulo">{{linealosa.peralteMI}}</ion-col>
+      <ion-col size="4" class="titulo">{{linealosa.peralteMD}}</ion-col>
+     </ion-row>
+  </ion-grid>
+  <ion-grid>
+    <ion-row class="titulo_col">
+      <ion-col col-12 class="titulo">Ancho Izquierdo</ion-col>
+    </ion-row>  
+    <ion-row class="titulo_col">
+     <ion-col size="3" class="titulo">Ancho</ion-col>
+     <ion-col size="3" class="titulo">C.teórica</ion-col>
+     <ion-col size="3" class="titulo">C.campo</ion-col>
+     <ion-col size="3" class="titulo">Diferencia</ion-col>
+    </ion-row>
+    <ion-row >
+     <ion-col size="3" class="titulo">{{linealosa.ai_ancho}}</ion-col>
+     <ion-col size="3" class="titulo">{{linealosa.ai_ct}}</ion-col>
+     <ion-col size="3" class="titulo">{{linealosa.ai_cc}}</ion-col>
+     <ion-col size="3" class="titulo">{{linealosa.ai_ct-linealosa.ai_cc}}</ion-col>
+    </ion-row>
+ </ion-grid>
+ <ion-grid>
+  <ion-row class="titulo_col">
+    <ion-col col-12 class="titulo">Punto Medio Izquierdo</ion-col>
+  </ion-row>  
+  <ion-row class="titulo_col">
+   <ion-col size="3" class="titulo">Ancho</ion-col>
+   <ion-col size="3" class="titulo">C.teórica</ion-col>
+   <ion-col size="3" class="titulo">C.campo</ion-col>
+   <ion-col size="3" class="titulo">Subtract</ion-col>
+  </ion-row>
+  <ion-row >
+   <ion-col size="3" class="titulo">{{linealosa.pm1_ancho}}</ion-col>
+   <ion-col size="3" class="titulo">{{linealosa.pm1_ct}}</ion-col>
+   <ion-col size="3" class="titulo">{{linealosa.pm1_cc}}</ion-col>
+   <ion-col size="3" class="titulo">{{linealosa.pm1_ct-linealosa.pm1_cc}}</ion-col>
+  </ion-row>
+</ion-grid>
+<ion-grid>
+  <ion-row class="titulo_col">
+    <ion-col col-12 class="titulo">Eje</ion-col>
+  </ion-row>  
+  <ion-row class="titulo_col">
+   
+   <ion-col size="4" class="titulo">C.teórica</ion-col>
+   <ion-col size="4" class="titulo">C.campo</ion-col>
+   <ion-col size="4" class="titulo">Substract</ion-col>
+  </ion-row>
+  <ion-row >
+   
+   <ion-col size="4" class="titulo">{{linealosa.eje_ct}}</ion-col>
+   <ion-col size="4" class="titulo">{{linealosa.eje_cc}}</ion-col>
+   <ion-col size="4" class="titulo">{{linealosa.eje_ct-linealosa.eje_cc}}</ion-col>
+  </ion-row>
+</ion-grid>
+<ion-grid>
+  <ion-row class="titulo_col">
+    <ion-col col-12 class="titulo">Punto Medio Derecho</ion-col>
+  </ion-row>  
+  <ion-row class="titulo_col">
+   <ion-col size="3" class="titulo">Ancho</ion-col>
+   <ion-col size="3" class="titulo">C.teórico</ion-col>
+   <ion-col size="3" class="titulo">C.campo</ion-col>
+   <ion-col size="3" class="titulo">Substract</ion-col>
+  </ion-row>
+  <ion-row >
+   <ion-col size="3" class="titulo">{{linealosa.pm2_ancho}}</ion-col>
+   <ion-col size="3" class="titulo">{{linealosa.pm2_ct}}</ion-col>
+   <ion-col size="3" class="titulo">{{linealosa.pm2_cc}}</ion-col>
+   <ion-col size="3" class="titulo">{{linealosa.pm2_ct-linealosa.pm2_cc}}</ion-col>
+  </ion-row>
+</ion-grid>
+<ion-grid>
+  <ion-row class="titulo_col">
+    <ion-col col-12 class="titulo">Ancho Derecho</ion-col>
+  </ion-row>  
+  <ion-row class="titulo_col">
+   <ion-col size="3" class="titulo">Ancho</ion-col>
+   <ion-col size="3" class="titulo">C.teórico</ion-col>
+   <ion-col size="3" class="titulo">C.campo</ion-col>
+   <ion-col size="3" class="titulo">Substract</ion-col>
+  </ion-row>
+  <ion-row >
+   <ion-col size="3" class="titulo">{{linealosa.ad_ancho}}</ion-col>
+   <ion-col size="3" class="titulo">{{linealosa.ad_ct}}</ion-col>
+   <ion-col size="3" class="titulo">{{linealosa.ad_cc}}</ion-col>
+   <ion-col size="3" class="titulo">{{linealosa.ad_ct-linealosa.ad_cc}}</ion-col>
+  </ion-row>
+</ion-grid>
+
+
+  <ion-button expand="block" (click)="openEditModal()">Edit</ion-button>
+
+</ion-content>

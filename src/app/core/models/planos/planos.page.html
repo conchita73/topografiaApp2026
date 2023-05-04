@@ -1,0 +1,54 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{obra.nombre}}</ion-title>
+    <ion-title slot="end">
+          {{usuario.user.name}}
+   
+   </ion-title> 
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <ion-list>
+    <ion-card *ngFor= "let plano of planos$|async" >
+     <ion-grid fixed>
+      <ion-row>
+       
+        
+       <ion-col >
+         <ion-card-content>
+           <ion-text>
+           <ion-card-title>{{plano.nombre}} </ion-card-title>
+          
+           </ion-text>
+          
+ 
+         </ion-card-content>
+ 
+       </ion-col>
+      
+       <ion-col >
+        <ion-card-content>
+          <ion-text>
+          <ion-card-title>{{plano.archivoPlano}} </ion-card-title>
+              <ion-button (click)="verPDF(plano.archivoPlano)">Ver</ion-button>
+              <ion-button (click)="descargarPDF(plano.archivoPlano)">Descargar</ion-button>
+           </ion-text>
+         
+
+        </ion-card-content>
+
+      </ion-col>
+      </ion-row>
+     </ion-grid>
+    </ion-card>
+  </ion-list>
+ 
+ 
+ </ion-content>
+ 
+

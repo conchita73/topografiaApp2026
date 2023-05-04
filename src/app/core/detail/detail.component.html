@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>{{obra.nombre}}</ion-title>
+    <ion-buttons slot="end">
+    <ion-button (click)="closeModal()">
+      <ion-icon slot="start" name="close"></ion-icon>
+    </ion-button>
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div class="ion-padding">
+    <ion-text>
+      <h4>{{obra.ciudad}}</h4>
+      <h4>{{obra.pais}}</h4>
+     </ion-text>
+     <ion-button expand="block" (click)="openEditModal()">Edit</ion-button>
+     <ion-button expand="block" color="danger" (click)="onDeleteObra()">Delete</ion-button>
+  </div>
+  
+</ion-content>
+

@@ -1,0 +1,104 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>update datos pilote</ion-title>
+    <ion-title>{{obra.nombre}}/{{tramo.nombre}}/{{pilote.numPilote}}</ion-title>
+         <ion-buttons slot="end" >
+          <ion-button (click)="closeModal()">
+            <ion-icon slot="icon-only" name="close"></ion-icon>
+            
+          </ion-button>
+          </ion-buttons>
+          
+      </ion-toolbar>
+    </ion-header>
+<ion-content >
+  <form [formGroup]='form'>
+    <ion-item class="fijo">
+      <ion-label>Diametro{{pilote.diametro}}</ion-label>
+      
+    </ion-item>
+    <ion-item class="fijo">
+       <ion-label>PK {{pilote.pk}}</ion-label>
+       
+     </ion-item>
+     <ion-item class="fijo">
+      <ion-label >Distancia {{pilote.distancia}}</ion-label>
+       
+    </ion-item>
+ 
+    <ion-item><ion-title>EMPLAZAMIENTO</ion-title>
+    </ion-item>
+      <ion-item class="fijo">
+        <ion-label>X-proyecto : {{pilote.xproyecto}}</ion-label>
+      </ion-item>
+      <ion-item >
+        <ion-label position="floating">X-Terreno </ion-label>
+        <ion-input type="number" step="0.001" formControlName="xterreno" ></ion-input> 
+      </ion-item>
+      <ion-item class="fijo">
+        <ion-label>Diferencia : {{pilote.xproyecto-pilote.xterreno}}</ion-label>
+      </ion-item>
+      <ion-item class="fijo">
+        <ion-label>Y-proyecto : {{pilote.yproyecto}}</ion-label>
+      </ion-item>
+      <ion-item >
+        <ion-label position="floating">Y-Terreno </ion-label>
+         <ion-input type="number" step="0.001" formControlName="yterreno" ></ion-input> 
+      </ion-item>
+      <ion-item class="fijo">
+        <ion-label>Diferencia : {{pilote.yproyecto-pilote.yterreno}}</ion-label>
+      </ion-item>
+      <ion-item><ion-title>FUNDACIÓN</ion-title>
+      </ion-item>
+        <ion-item class="fijo">
+          <ion-label>F-proyecto : {{pilote.fundacionpro}}</ion-label>
+        </ion-item>
+        <ion-item >
+          <ion-label position="floating">F-Terreno </ion-label>
+          <ion-input type="number" step="0.001" formControlName="fundacion" ></ion-input> 
+        </ion-item>
+        <ion-item class="fijo">
+          <ion-label>Diferencia : {{pilote.fundacionpro-pilote.fundacion}}</ion-label>
+        </ion-item>
+        <ion-item><ion-title>CORONACION</ion-title>
+        </ion-item>
+          <ion-item class="fijo">
+            <ion-label>C-proyecto : {{pilote.coronacionpro}}</ion-label>
+          </ion-item>
+          <ion-item >
+            <ion-label position="floating">C-Terreno </ion-label>
+            <ion-input type="number" step="0.001" formControlName="coronacion" ></ion-input> 
+          </ion-item>
+          <ion-item class="fijo">
+            <ion-label>Diferencia : {{pilote.coronacionpro-pilote.coronacion}}</ion-label>
+          </ion-item>
+          <ion-item class="fijo">
+            <ion-label>ALTURA : {{pilote.altura}}</ion-label>
+          </ion-item>
+          <ion-item class="fijo">
+            <ion-label>MEDICION: {{pilote.medicion}}</ion-label>
+          </ion-item>
+     
+         
+            <ion-item><ion-title>OBSERVACIONES</ion-title>
+              </ion-item>
+              <ion-item>
+            <textarea rows="3"  formControlName="observaciones" ></textarea> 
+          </ion-item>
+   
+     
+      
+     
+    
+ 
+  
+  <ion-button (click)="actualizarPilote()">Actualizar</ion-button>
+  
+    
+   
+   </form> 
+    
+
+
+
+</ion-content>

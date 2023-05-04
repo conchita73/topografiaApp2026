@@ -1,0 +1,28 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-buttons slot="start">
+      <ion-back-button></ion-back-button>
+    </ion-buttons>
+
+    <ion-title>{{obra.nombre}}/{{nombreTramo}}</ion-title>
+    <ion-title slot="end">
+          {{usuario.user.name}}
+   
+   </ion-title> 
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+   <ion-list lines="inset">
+    <ion-item>
+      <ion-label>Pilotes</ion-label>
+    </ion-item>
+    <ion-item>
+      <ion-label [routerLink]="[ '/losas',tramo_id]">Losas</ion-label>
+    </ion-item>
+
+   </ion-list>
+  
+   
+
+</ion-content>

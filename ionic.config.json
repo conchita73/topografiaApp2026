@@ -1,0 +1,7 @@
+{
+  "name": "topografiaApp",
+  "integrations": {
+    "cordova": {}
+  },
+  "type": "angular"
+}
