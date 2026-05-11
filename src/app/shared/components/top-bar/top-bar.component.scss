@@ -1,0 +1,50 @@
+ion-toolbar {
+  --background: #2d2e32;
+  --color: #ffffff; /* color del texto */
+}
+.tp-title-wrap {
+  display: flex;
+  //align-items: l;
+  //justify-content: center;
+  width: 100%;
+}
+
+.tp-logo {
+  height: 120px;          /* ajusta tamaño */
+  max-width: 180px;
+  object-fit: contain;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 14px;
+}
+
+.avatar.big {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+
+.user-box {
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  margin-bottom: 10px;
+}
+
+.user-info .name {
+  font-weight: 700;
+}
+.user-info .email,
+.user-info .role {
+  font-size: 12px;
+  opacity: 0.85;
+}

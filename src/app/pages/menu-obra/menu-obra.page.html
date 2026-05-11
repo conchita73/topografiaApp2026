@@ -1,0 +1,124 @@
+<app-header
+  [title]="nombre"
+  [showBack]="true"
+  [backHref]="'/obras'"
+  [showWorkMenu]="true"
+  [obraId]="obraId"
+   [tramos]="(tramos$ | async) || []"
+  (goPaisajes)="irAPaisajes()"
+  (scrollToSection)="scrollTo($event)">
+</app-header>
+
+<!-- ✅ Importante: dejar espacio para el footer -->
+<ion-content class="ion-padding menu-obra-content" [fullscreen]="true">
+   <div class="menu-obra-title">
+    {{ nombre }}
+  </div>
+  
+  <ion-list class="menu-list" lines="none">
+
+    <!-- ====== TRAMOS ====== -->
+    <div id="tramos"></div>
+
+    <ion-item class="menu-section" (click)="toggleSubMenu()">
+      <ion-icon name="map-outline" slot="start" color="gold" ></ion-icon>
+      <ion-label>Tramos</ion-label>
+      <ion-icon [name]="showSubMenu ? 'chevron-up-outline' : 'chevron-down-outline'" slot="end" color="light-shade"></ion-icon>
+    </ion-item>
+
+    <div class="submenu-item" *ngIf="showSubMenu">
+      <ion-card *ngFor="let tramo of tramos$ | async" class="tramo-card">
+        <ion-item (click)="toggleTramo(tramo.id)">
+          <ion-icon name="trail-sign-outline" slot="start" color="medium"></ion-icon>
+          <ion-label>{{ tramo.nombre }}</ion-label>
+          <ion-icon [name]="selectedTramoId === tramo.id ? 'chevron-up-outline' : 'chevron-down-outline'" slot="end"></ion-icon>
+        </ion-item>
+
+        <div class="submenu-tramo animated" *ngIf="selectedTramoId === tramo.id">
+          <ion-item button [routerLink]="['/losas', tramo.id]" [queryParams]="{ obraId: obraId }">
+            <ion-icon name="layers-outline" slot="start" color="medium"></ion-icon>
+            <ion-label>Losas</ion-label>
+          </ion-item>
+
+          <ion-item button [routerLink]="['/pilotes', tramo.id]" [queryParams]="{ obraId: obraId }">
+            <ion-icon name="hardware-chip-outline" slot="start" color="medium"></ion-icon>
+            <ion-label>Pilotes</ion-label>
+          </ion-item>
+        </div>
+      </ion-card>
+    </div>
+
+    <ion-item-divider></ion-item-divider>
+
+    <!-- ====== PAISAJES / PLANOS / SERVICIOS ====== -->
+    <ion-item [routerLink]="['/paisajes', obraId]" class="menu-section">
+     <ion-icon name="image-outline" slot="start" color="gold"></ion-icon>
+      <ion-label>Paisajes</ion-label>
+     
+    </ion-item>
+
+    <ion-item [routerLink]="['/planos', obraId]" class="menu-section">
+      <ion-icon name="document-text-outline" slot="start" color="gold"></ion-icon>
+      <ion-label>Planos</ion-label>
+      
+    </ion-item>
+
+    <ion-item [routerLink]="['/servicios', obraId]" class="menu-section">
+      <ion-icon name="construct-outline" slot="start" color="gold"></ion-icon>
+      <ion-label>Servicios Afectados</ion-label>
+      
+    </ion-item>
+
+    <ion-item-divider></ion-item-divider>
+
+    <!-- ====== APARATOS ====== -->
+    <div id="aparatos"></div>
+
+    <ion-item class="menu-section" (click)="toggleSubMenu2()">
+      <ion-icon name="cog-outline" slot="start" color="gold"></ion-icon>
+      <ion-label>Aparatos</ion-label>
+      <ion-icon [name]="showSubMenu2 ? 'chevron-up-outline' : 'chevron-down-outline'" slot="end"></ion-icon>
+    </ion-item>
+
+    <div class="submenu-container" *ngIf="showSubMenu2">
+      <ion-item class="submenu-item">
+        <ion-icon name="speedometer-outline" slot="start" color="medium"></ion-icon>
+        <ion-label>Nivel</ion-label>
+      </ion-item>
+      <ion-item class="submenu-item">
+        <ion-icon name="radio-outline" slot="start" color="medium"></ion-icon>
+        <ion-label>Estación</ion-label>
+      </ion-item>
+    </div>
+
+  </ion-list>
+</ion-content>
+
+<!-- ✅ PIE FIJO (accesos directos a ESA obra) 
+<ion-footer class="tp-footer">
+  <ion-toolbar class="tp-toolbar-footer">
+    <div class="tp-footer-actions">
+
+      <ion-button fill="clear" (click)="irAPaisajes()">
+        <ion-icon name="image-outline"></ion-icon>
+       
+      </ion-button>
+
+      <ion-button fill="clear" [routerLink]="['/planos', obraId]">
+        <ion-icon name="document-text-outline"></ion-icon>
+       
+      </ion-button>
+
+      <ion-button fill="clear" [routerLink]="['/servicios', obraId]">
+        <ion-icon name="construct-outline"></ion-icon>
+        
+      </ion-button>
+
+    </div>
+      <div class="tp-foot">
+          <span>©{{year}} Topografía</span>
+        </div>
+  </ion-toolbar>
+ 
+</ion-footer>-->
+<app-footer [obraId]="obraId"></app-footer>

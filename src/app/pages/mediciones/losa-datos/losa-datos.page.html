@@ -1,0 +1,78 @@
+<app-header
+  [title]="title"
+  [userName]="userName"
+  [showBack]="true"
+  [backHref]="'/obras'"
+  [showWorkMenu]="true"
+  [obraId]="obraId"
+  [tramos]="tramos"
+  (goPaisajes)="irAPaisajes()"
+  (scrollToSection)="scrollTo($event)">
+</app-header>
+
+<ion-content *ngIf="losa$ | async as losa; else cargando" class="ion-padding">
+<div class="page-title-wrapper">
+  <ion-button fill="clear" class="back-btn" (click)="goBack()">
+    <ion-icon name="arrow-back-outline"></ion-icon>
+  </ion-button>
+
+  <div class="page-title-block">
+    <div class="page-title">
+      LOSAS
+      <div class="page-subtitle">
+        Tramo {{ losa.tramo?.nombre }}
+      </div>
+    </div>
+  </div>
+</div>
+ 
+
+  <!-- 🧱 Datos principales -->
+  <ion-card>
+    <ion-card-header>
+      <ion-card-title>{{ losa.codLosa }}</ion-card-title>
+      <ion-card-subtitle>Parte: {{ losa.parte }}</ion-card-subtitle>
+    </ion-card-header>
+    <ion-card-content>
+      <p><strong>Tramo:</strong> {{ losa.tramo?.nombre }}</p>
+      <p><strong>Obra:</strong> {{ losa.obra?.nombre || obraNombre || '—' }}</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- 📋 Lista de líneas -->
+  <ion-list>
+    <ion-item-divider color="light">
+      <ion-label>Mediciones registradas</ion-label>
+    </ion-item-divider>
+
+    <!-- 🔹 Cada línea (editable al hacer clic) -->
+    <ion-item *ngFor="let linea of losa.linealosas" (click)="editarLinea(linea.id)">
+      <ion-label>
+        <h3>PK: {{ linea.pk }}</h3>
+        <p>Crasante: {{ linea.crasante }} | Peralte MI: {{ linea.peralteMI }} | Peralte MD: {{ linea.peralteMD }}</p>
+      </ion-label>
+      <ion-icon name="create-outline" slot="end" color="medium"></ion-icon>
+    </ion-item>
+
+    <!-- 🟡 Mensaje si no hay mediciones -->
+    <ion-item *ngIf="!losa.linealosas || losa.linealosas.length === 0">
+      <ion-label color="medium" class="ion-text-center">
+        No hay mediciones registradas para esta losa.
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
+
+<!-- 🔄 Estado de carga -->
+<ng-template #cargando>
+  <div class="ion-text-center ion-margin-top">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Cargando los datos de la losa...</p>
+  </div>
+</ng-template>
+
+
+<app-footer [obraId]="obraId"></app-footer>
+
+

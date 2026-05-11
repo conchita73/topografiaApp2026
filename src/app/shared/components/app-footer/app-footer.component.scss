@@ -1,0 +1,30 @@
+.tp-footer {
+  --background: #0f0f0f;
+}
+
+.tp-toolbar-footer {
+  --background: #0f0f0f;
+  border-top: 1px solid rgba(201, 162, 77, 0.3);
+}
+
+.tp-footer-actions {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.tp-footer ion-icon {
+  color: var(--ion-color-gold);
+  font-size: 20px;
+}
+.tp-linefoot {
+    border-top: 1px solid rgba(201, 162, 77, 0.35);
+    padding-bottom: 10px;
+}
+
+.tp-foot {
+  text-align: center;
+  font-size: 11px;
+  color: rgba(201, 162, 77, 0.7);
+   
+}

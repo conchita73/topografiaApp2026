@@ -1,0 +1,74 @@
+<app-header
+  [title]="obra?.nombre || 'Planos'"
+  [showBack]="true"
+  [backHref]="'/obras/' + obraId"
+  [showWorkMenu]="true"
+  [obraId]="obraId"
+  [tramos]="tramos">
+</app-header>
+
+<ion-content class="ion-padding topografia-content" [fullscreen]="true">
+   <!-- TÍTULO DE PÁGINA -->
+      <div class="page-title-wrapper">
+    <ion-button fill="clear" class="back-btn" (click)="goBack()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </ion-button>
+    <div class="page-title-block">
+  <div class="page-title">
+    PLANOS
+    <div class="page-subtitle">
+      Obra {{ obra?.nombre }}
+    </div>
+  </div>
+  </div>
+  </div>
+
+  <!-- Loader -->
+  <ion-spinner *ngIf="cargando" name="crescent" class="center-spinner"></ion-spinner>
+
+  <!-- Sin planos -->
+  <ion-card *ngIf="!cargando && planos.length === 0">
+    <ion-card-content class="empty-msg">
+      <ion-icon name="document-outline" color="medium" style="font-size:52px"></ion-icon>
+      <p>No hay planos registrados para esta obra.</p>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Listado -->
+  <ion-list *ngIf="planos.length > 0">
+
+    <ion-item *ngFor="let p of planos" class="plano-item">
+
+      <ion-avatar slot="start">
+        <ion-icon 
+          *ngIf="p.archivoPlano.endsWith('.pdf')" 
+          name="document-outline" color="gold" style="font-size:32px">
+        </ion-icon>
+
+        <ion-icon 
+          *ngIf="!p.archivoPlano.endsWith('.pdf')" 
+          name="image-outline" color="primary" style="font-size:32px">
+        </ion-icon>
+      </ion-avatar>
+
+      <ion-label>
+        <h2>{{ p.nombre }}</h2>
+        <p>{{ p.archivoPlano }}</p>
+      </ion-label>
+
+      <ion-buttons slot="end">
+        <ion-button color="primary" fill="clear" (click)="verArchivo(p)">
+          <ion-icon name="eye-outline"></ion-icon>
+        </ion-button>
+
+        <ion-button color="success" fill="clear" (click)="descargarArchivo(p)">
+          <ion-icon name="download-outline"></ion-icon>
+        </ion-button>
+      </ion-buttons>
+
+    </ion-item>
+
+  </ion-list>
+
+</ion-content>
+<app-footer [obraId]="obraId"></app-footer>

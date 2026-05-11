@@ -4,8 +4,10 @@
 
 export const environment = {
   production: false,
-  url:"http://localhost/topografia/public/api"
-  
+  baseUrl:'http://192.168.1.138/topografia/public',
+  apiUrl: 'http://192.168.1.138/topografia/public/api'
+ /* apiUrl:'http://localhost/topografia/public/api'*/
+
   /*urlObra:"http://localhost/topografia/public/api/obra",*/
 };
 

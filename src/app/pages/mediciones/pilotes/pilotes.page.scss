@@ -1,0 +1,95 @@
+.pilotes-content {
+  --padding-bottom: 100px; /* espacio footer */
+}
+
+/* título como losas */
+.page-title-wrapper {
+  display: flex;
+  justify-content: center;
+}
+
+.page-title {
+  position: relative;
+  text-align: center;
+  color: var(--ion-color-gold);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  color: rgba(201, 162, 77, 0.75);
+  margin-top: 2px;
+}
+
+.page-title::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 1px;
+  margin: 8px auto 14px;
+  background: rgba(201, 162, 77, 0.35);
+}
+
+/* botón back */
+.back-btn {
+  position: absolute;
+  left: -8px;
+  top: -4px;
+  --padding-start: 6px;
+  --padding-end: 6px;
+  height: 28px;
+}
+
+.back-btn ion-icon {
+  font-size: 20px;
+  color: var(--ion-color-gold);
+}
+
+/* card cabecera */
+.info-card {
+  border-left: 3px solid var(--ion-color-gold);
+  margin-bottom: 12px;
+}
+
+.info-card ion-card-title {
+  color: #000;
+  font-size: 16px;
+  font-weight: 600;
+}
+
+/* cards de pilotes como losas */
+.pilote-card {
+  position: relative;
+  border-left: 3px solid var(--ion-color-gold);
+  margin: 0 0 12px 0;
+  cursor: pointer;
+}
+
+.pilote-title {
+  font-size: 15px;
+  font-weight: 700;
+  color: #000;
+  margin-bottom: 4px;
+}
+
+.pilote-meta {
+  font-size: 12px;
+  color: #6b6b6b;
+  line-height: 1.2;
+}
+
+/* icono editar */
+.edit-icon {
+  position: absolute;
+  right: 12px;
+  top: 50%;
+  transform: translateY(-50%);
+  font-size: 18px;
+  color: #888;
+}
+
+

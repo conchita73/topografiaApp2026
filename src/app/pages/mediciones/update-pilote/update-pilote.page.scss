@@ -1,0 +1,154 @@
+/* Espacio para barra guardar */
+.update-pilote-content {
+  --padding-bottom: 110px;
+}
+
+/* =========================
+   TÍTULO (como losas)
+========================= */
+.page-title-wrapper {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.back-btn {
+  --padding-start: 0;
+  --padding-end: 0;
+  height: 36px;
+  width: 36px;
+}
+
+.page-title-block {
+  flex: 1;
+}
+
+.page-title {
+  text-align: center;
+  color: var(--ion-color-gold);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+}
+
+.page-subtitle {
+  font-size: 12px;
+  color: rgba(201, 162, 77, 0.75);
+  margin-top: 2px;
+  text-transform: none;
+}
+
+/* Separador */
+.page-title::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 1px;
+  margin: 8px auto 14px;
+  background: rgba(201, 162, 77, 0.35);
+}
+
+/* =========================
+   CARDS estilo losas
+========================= */
+.info-card,
+.edit-card {
+  border-left: 3px solid var(--ion-color-gold);
+  margin-bottom: 12px;
+}
+
+ion-card-title {
+  font-size: 15px;
+  font-weight: 700;
+}
+
+/* Bloque info (texto) */
+.info-block {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.info-row {
+  font-size: 13px;
+  color: #222;
+}
+
+.info-row strong {
+  font-weight: 700;
+}
+
+.sep {
+  margin: 0 6px;
+  opacity: 0.55;
+}
+
+/* Grid (teóricas) */
+.grid-view .label {
+  font-weight: 700;
+  font-size: 13px;
+  color: #222;
+}
+
+.grid-view .value {
+  font-size: 13px;
+  text-align: right;
+  color: #333;
+}
+
+/* Inputs */
+.input-item {
+  margin-bottom: 10px;
+  border-radius: 10px;
+  --background: rgba(0, 0, 0, 0.03);
+}
+
+.input-item ion-label {
+  font-size: 13px;
+}
+
+
+
+/* =========================
+   BOTÓN GUARDAR 
+========================= */
+.save-btn {
+  --background: linear-gradient(
+    135deg,
+    rgba(201, 162, 77, 0.95),
+    rgba(170, 130, 50, 0.95)
+  );
+  --color: #111;
+  --border-radius: 14px;
+  --box-shadow: 0 6px 14px rgba(0, 0, 0, 0.25);
+  --padding-top: 16px;
+  --padding-bottom: 16px;
+
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  text-transform: uppercase;
+  margin-top: 22px;
+
+  ion-icon {
+    font-size: 20px;
+    margin-right: 6px;
+  }
+
+  &:hover {
+    --background: linear-gradient(
+      135deg,
+      rgba(215, 175, 90, 1),
+      rgba(190, 145, 60, 1)
+    );
+  }
+
+  &:active {
+    transform: scale(0.98);
+  }
+}
+
+
+
+ 

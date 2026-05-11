@@ -1,13 +1,26 @@
 import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
+import { Router, Event } from '@angular/router';
 
 @Component({
   selector: 'app-root',
   templateUrl: 'app.component.html',
   styleUrls: ['app.component.scss'],
 })
-export class AppComponent {
-  constructor(private http:HttpClient) {
-    http.get('http://localhost/topografia/public/api/obra').subscribe();
+/*export class AppComponent {
+  constructor(private http: HttpClient) {
+    http.get('http://localhost/topografia/public/api/obras').subscribe();
   }
+}*/
+export class AppComponent {
+
+  constructor(private router: Router) {
+
+    // 🔥 LOG DE TODA LA NAVEGACIÓN
+    this.router.events.subscribe((event: Event) => {
+      //console.log('ROUTER EVENT:', event);
+    });
+
+  }
+
 }

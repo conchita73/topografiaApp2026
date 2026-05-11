@@ -1,0 +1,73 @@
+<ion-content class="tp-login" [fullscreen]="true">
+
+  <!-- Fondo / watermark opcional -->
+<div class="tp-bg"></div>
+
+  <!-- Cabecera minimal arriba (opcional) -->
+  <div class="tp-topbar">
+    <div>
+         <img src="assets/img/logo-app.png" alt="Logo" />
+    </div>
+
+    
+  </div>
+
+  <!-- Contenedor centrado -->
+  <div class="tp-center">
+
+    <!-- Logo flotante -->
+   
+
+    <!-- Card -->
+    <div class="tp-card">
+      <div class="tp-card-head">
+        <h2>Iniciar sesión</h2>
+        <p>Accede con tu usuario para ver tus obras asignadas.</p>
+      </div>
+
+      <form [formGroup]="authForm" (ngSubmit)="onSubmit()">
+        <ion-item class="tp-item" lines="none">
+          <ion-label position="stacked">Correo electrónico</ion-label>
+          <ion-input type="email" formControlName="email" inputmode="email" autocomplete="email"></ion-input>
+        </ion-item>
+
+        <ion-item class="tp-item" lines="none">
+          <ion-label position="stacked">Contraseña</ion-label>
+          <ion-input
+            [type]="showPassword ? 'text' : 'password'"
+            formControlName="password"
+            autocomplete="current-password">
+          </ion-input>
+
+          <ion-button fill="clear" class="tp-eye" type="button" (click)="showPassword = !showPassword">
+            <ion-icon [name]="showPassword ? 'eye-off-outline' : 'eye-outline'"></ion-icon>
+          </ion-button>
+        </ion-item>
+
+        <!-- Mensaje de error -->
+        <div class="tp-error" *ngIf="errorMsg">{{ errorMsg }}</div>
+
+        <ion-button
+          expand="block"
+          type="submit"
+          class="tp-submit"
+          [disabled]="loading || authForm.invalid">
+          <ion-spinner *ngIf="loading" name="crescent" class="tp-spinner"></ion-spinner>
+          <span>{{ loading ? 'Entrando…' : 'Entrar' }}</span>
+        </ion-button>
+
+       
+      </form>
+    </div>
+    <div *ngIf="errorMsg" class="text-danger mt-2">
+  {{ errorMsg }}
+</div>
+    
+  </div>
+   <div class="tp-foot">
+          <span>© {{ year }} Topografía</span>
+        </div>
+
+</ion-content>
+
+

@@ -1,0 +1,60 @@
+<!-- ✅ CABECERA COMÚN -->
+<app-header
+  [title]="obra?.nombre + ' / ' + tramo?.nombre"
+ 
+  [showBack]="true"
+  [backHref]="'/obras'"
+  [showWorkMenu]="true"
+  [obraId]="obra?.id"
+  [tramos]="tramos"
+>
+</app-header>
+
+<ion-content class="ion-padding losas-content" [fullscreen]="true">
+   <!-- TÍTULO DE PÁGINA -->
+  <div class="page-title">
+    LOSAS
+    <div class="page-subtitle">
+      Tramo {{ tramo?.nombre }}
+    </div>
+  </div>
+ 
+  <!-- 🔹 Lista de losas -->
+  <ion-list *ngIf="losas$ | async as losas; else cargando">
+
+    <!-- 🔹 Tarjeta de cada losa -->
+    <ion-card
+      *ngFor="let losa of losas"
+      (click)="verDatosLosa(losa.id)"
+      button
+      class="losa-card"
+    >
+      <ion-card-header>
+        <ion-card-title>{{ losa.codLosa }}</ion-card-title>
+      </ion-card-header>
+      <ion-card-content>
+        <p><strong>Parte:</strong> {{ losa.parte }}</p>
+      </ion-card-content>
+    </ion-card>
+
+    <!-- 🔹 Estado vacío -->
+    <ion-note *ngIf="losas.length === 0" color="medium" class="ion-text-center ion-margin-top">
+      No hay losas registradas en este tramo.
+    </ion-note>
+  </ion-list>
+
+  <!-- 🔹 Estado de carga -->
+  <ng-template #cargando>
+    <div class="ion-text-center ion-margin-top">
+      <ion-spinner name="crescent" color="primary"></ion-spinner>
+      <p>Cargando losas...</p>
+    </div>
+  </ng-template>
+
+</ion-content>
+
+<!-- ✅ PIE COMÚN -->
+<app-footer [obraId]="obra?.id"></app-footer>
+
+
+ 

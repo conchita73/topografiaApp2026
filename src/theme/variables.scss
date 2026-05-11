@@ -74,6 +74,24 @@
   --ion-color-light-contrast-rgb: 0, 0, 0;
   --ion-color-light-shade: #d7d8da;
   --ion-color-light-tint: #f5f6f9;
+
+   /** gold **/
+  --ion-color-gold: #c9a24d;
+  --ion-color-gold-rgb: 201, 162, 77;
+  --ion-color-gold-contrast: #0f0f0f;
+  --ion-color-gold-contrast-rgb: 15, 15, 15;
+  --ion-color-gold-shade: #b08f43;
+  --ion-color-gold-tint: #e2c675;
+}
+
+  /* CLASE NECESARIA PARA IONIC */
+.ion-color-gold {
+  --ion-color-base: var(--ion-color-gold);
+  --ion-color-base-rgb: var(--ion-color-gold-rgb);
+  --ion-color-contrast: var(--ion-color-gold-contrast);
+  --ion-color-contrast-rgb: var(--ion-color-gold-contrast-rgb);
+  --ion-color-shade: var(--ion-color-gold-shade);
+  --ion-color-tint: var(--ion-color-gold-tint);
 }
 
 @media (prefers-color-scheme: dark) {
@@ -146,6 +164,7 @@
     --ion-color-light-shade: #1e2023;
     --ion-color-light-tint: #383a3e;
   }
+
 
   /*
    * iOS Dark Theme

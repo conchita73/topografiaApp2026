@@ -1,0 +1,48 @@
+<ion-header>
+  <ion-toolbar>
+
+    <ion-buttons slot="start" *ngIf="showMenuButton">
+      <ion-menu-button></ion-menu-button>
+    </ion-buttons>
+
+    <div class="tp-title-wrap">
+  <img
+    class="tp-logo"
+    src="assets/img/logo-oscuro.png"
+    alt="Topografía"
+  />
+</div>
+
+
+    <ion-buttons slot="end">
+      <!-- Avatar con iniciales -->
+      <ion-button id="userPopoverBtn" fill="clear">
+        <div class="avatar">{{ initials }}</div>
+      </ion-button>
+
+      <!-- Popover (menú desplegable) -->
+      <ion-popover trigger="userPopoverBtn" dismissOnSelect="true">
+        <ng-template>
+          <ion-content class="ion-padding">
+            <div class="user-box">
+              <div class="avatar big">{{ initials }}</div>
+              <div class="user-info">
+                <div class="name">{{ user?.name }}</div>
+                <div class="email">{{ user?.email }}</div>
+                <div class="role" *ngIf="user?.role">{{ user?.role }}</div>
+              </div>
+            </div>
+
+            <ion-list lines="none">
+              <ion-item button detail="false" (click)="logout()">
+                <ion-icon name="log-out-outline" slot="start"></ion-icon>
+                <ion-label>Cerrar sesión</ion-label>
+              </ion-item>
+            </ion-list>
+          </ion-content>
+        </ng-template>
+      </ion-popover>
+
+    </ion-buttons>
+  </ion-toolbar>
+</ion-header>

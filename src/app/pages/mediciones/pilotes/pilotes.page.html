@@ -1,0 +1,69 @@
+<app-header
+  [title]="title"
+  [userName]="userName"
+  [showBack]="true"
+  [backHref]="'/obras'"
+  [showWorkMenu]="true"
+  [obraId]="obraId"
+  [tramos]="tramos"
+  (scrollToSection)="scrollTo($event)">
+</app-header>
+
+<ion-content class="pilotes-content ion-padding"
+            *ngIf="pilotes$ | async as pilotes; else cargando">
+
+  <!-- TÍTULO COMO LOSAS -->
+  <div class="page-title-wrapper">
+    <div class="page-title">
+    
+
+      PILOTES
+
+      <div class="page-subtitle">
+        Tramo {{ tramo?.nombre || '—' }}
+      </div>
+    </div>
+  </div>
+
+  <!-- CARD PRINCIPAL -->
+  
+
+  <!-- LISTADO -->
+  <ion-list lines="none">
+   
+
+    <ion-card class="pilote-card"
+              *ngFor="let pilote of pilotes"
+              (click)="editarPilote(pilote.id)">
+
+      <ion-card-content>
+        <div class="pilote-title">Pilote Nº {{ pilote.numPilote }}</div>
+        <div class="pilote-meta">
+          <span><strong>Margen:</strong> {{ pilote.margen }}</span>
+          <span> | </span>
+          <span><strong>PK:</strong> {{ pilote.pk }}</span>
+          <span> | </span>
+          <span><strong>Altura:</strong> {{ pilote.altura }} m</span>
+        </div>
+      </ion-card-content>
+
+      <ion-icon class="edit-icon" name="create-outline"></ion-icon>
+    </ion-card>
+
+    <ion-item *ngIf="pilotes.length === 0">
+      <ion-label color="medium" class="ion-text-center">
+        No hay pilotes registrados para este tramo.
+      </ion-label>
+    </ion-item>
+  </ion-list>
+
+</ion-content>
+
+<ng-template #cargando>
+  <div class="ion-text-center ion-margin-top">
+    <ion-spinner name="crescent" color="primary"></ion-spinner>
+    <p>Cargando pilotes...</p>
+  </div>
+</ng-template>
+
+<app-footer [obraId]="obraId"></app-footer>

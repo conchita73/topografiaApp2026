@@ -1,0 +1,42 @@
+<app-top-bar title="Obras"></app-top-bar>
+
+<ion-content class="tp-page">
+    <div class="tp-bg">
+
+  <!-- Watermark opcional (como el ejemplo) -->
+  <img class="tp-watermark" src="assets/img/logo-oscuro.png" alt="Logo" />
+
+  <div class="tp-section">
+    <div class="tp-section-head">
+      <h2 class="tp-section-title">Proyectos Activos</h2>
+      
+    </div>
+
+    <div class="tp-list">
+      <button
+        class="tp-card"
+        *ngFor="let obra of (obras$ | async)"
+        [routerLink]="['/obras', obra.id]"
+      >
+       
+
+        <div class="tp-card-body">
+          <div class="tp-card-title">{{ obra.nombre }}</div>
+          <div class="tp-card-sub">
+            <span *ngIf="obra.ciudad">{{ obra.ciudad }}</span>
+            <span *ngIf="obra.pais">• {{ obra.pais }}</span>
+          </div>
+        </div>
+
+        <div class="tp-card-right">
+          <ion-icon name="chevron-forward-outline"></ion-icon>
+        </div>
+      </button>
+    </div>
+  </div>
+  </div>
+   <div class="tp-foot">
+          <span>©{{year}} Topografía</span>
+        </div>
+
+</ion-content>

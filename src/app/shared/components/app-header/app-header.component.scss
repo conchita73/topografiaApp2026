@@ -1,0 +1,133 @@
+/* =========================
+   POPOVER MENÚ OBRA
+========================= */
+.tp-toolbar {
+  --background: #0f0f0f;          /* fondo negro */
+  --color: #c9a24d;               /* color texto/iconos */
+  --border-color: rgba(201, 162, 77, 0.3);
+  border-bottom: 1px solid rgba(201, 162, 77, 0.25);
+}
+ion-popover {
+  --background: #0f0f0f;
+  --width: 320px;
+  --max-width: 90vw;
+  --border-radius: 12px;
+  --box-shadow: 0 12px 30px rgba(0, 0, 0, 0.8);
+}
+
+/* Contenido interno */
+.tp-pop-list {
+  background: #0f0f0f;
+}
+.tp-pop-title {
+  font-size: 14px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
+  color: #c9a24d;
+  margin-bottom: 12px;
+  text-transform: uppercase;
+}
+
+ion-item {
+  --background: transparent;
+  --color: #c9a24d;
+  --padding-start: 14px;
+  --padding-end: 14px;
+  --min-height: 44px;
+  border-radius: 8px;
+  margin-bottom: 4px;
+
+  ion-icon {
+    color: #c9a24d;
+    font-size: 18px;
+  }
+
+  ion-label {
+    font-size: 14px;
+  }
+
+  &:hover {
+    --background: #1a1a1a;
+  }
+}
+
+.tp-pop-section {
+  margin-top: 12px;
+  margin-bottom: 6px;
+  border-top: 1px solid rgba(201, 162, 77, 0.25);
+  padding-top: 8px;
+
+  ion-label {
+    font-weight: 600;
+    color: #e2c675;
+    text-transform: uppercase;
+    font-size: 13px;
+    letter-spacing: 0.4px;
+  }
+
+  ion-icon {
+    color: #e2c675;
+  }
+}
+.tp-tramo-item {
+  --padding-start: 32px;  /* margen izquierdo */
+}
+.tp-submenu {
+  margin-left: 18px;
+  padding-left: 10px;
+  border-left: 2px solid rgba(201, 162, 77, 0.4);
+
+  ion-item {
+    --background: transparent;
+    --color: #bfbfbf;
+    font-size: 13px;
+
+    ion-icon {
+      font-size: 16px;
+      color: #c9a24d;
+    }
+
+    &:hover {
+      --background: rgba(201, 162, 77, 0.1);
+    }
+  }
+}
+ion-icon[name*="chevron"] {
+  color: #c9a24d;
+  font-size: 18px;
+}
+
+.avatar {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  background: rgba(255, 255, 255, 0.18);
+  color: #fff;
+  font-size: 14px;
+}
+
+.avatar.big {
+  width: 46px;
+  height: 46px;
+  font-size: 16px;
+}
+.user-box {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin-bottom: 12px;
+
+  .name {
+     background: rgba(255, 255, 255, 0.18);
+    color: #c9a24d;
+    font-weight: 600;
+  }
+}
+
+
+
+
+

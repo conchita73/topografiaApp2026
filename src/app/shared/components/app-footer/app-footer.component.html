@@ -1,0 +1,31 @@
+<ion-footer class="tp-footer">
+  <ion-toolbar class="tp-toolbar-footer">
+    <div class="tp-footer-actions">
+
+    <ion-button fill="clear" [routerLink]="['/paisajes', obraId]">
+        <ion-icon name="image-outline"></ion-icon>
+       
+      </ion-button>
+
+      <ion-button fill="clear" [routerLink]="['/planos', obraId]">
+        <ion-icon name="document-text-outline"></ion-icon>
+       
+      </ion-button>
+
+      <ion-button fill="clear" [routerLink]="['/servicios', obraId]">
+        <ion-icon name="construct-outline"></ion-icon>
+        
+      </ion-button>
+      <ion-button fill="clear" [routerLink]="['/obras']">
+  <ion-icon name="map-outline"></ion-icon>
+</ion-button>
+
+    </div>
+     <div class="tp-linefoot"></div>
+      <div class="tp-foot">
+          <span>©{{year}} Topografía</span>
+        </div>
+  </ion-toolbar>
+ 
+</ion-footer>
+

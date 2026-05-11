@@ -1,0 +1,182 @@
+:host {
+  /* Base dark elegante */
+  --tp-bg: #2d2e32;          /* background-dark */
+  --tp-surface: #2a2d31;     /* surface-dark */
+  --tp-border: rgba(255,255,255,0.08);
+  --tp-text: #e7e9ee;
+  --tp-muted: rgba(231,233,238,0.65);
+  --tp-primary: #b08d57;     /* gold */
+  --tp-input: rgba(255,255,255,0.06);
+  --tp-shadow: 0 18px 50px rgba(0,0,0,0.45);
+
+  display: block;
+}
+
+.tp-login {
+  --background: var(--tp-bg);
+  color: var(--tp-text);
+  position: relative;
+}
+
+/* Fondo suave con “glow” */
+.tp-bg {
+  position: absolute;
+  inset: 0;
+ /* background:
+    radial-gradient(800px 500px at 15% 10%, rgba(176,141,87,0.18), transparent 55%),
+    radial-gradient(700px 450px at 85% 20%, rgba(255,255,255,0.06), transparent 60%),
+    radial-gradient(600px 600px at 50% 100%, rgba(176,141,87,0.08), transparent 60%);*/
+  pointer-events: none;
+}
+
+/* Topbar */
+.tp-topbar {
+  position: relative;
+  z-index: 2;
+  margin-top:2px;
+  padding: 20px 20px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.tp-kicker {
+  margin: 0 0 6px;
+  font-size: 11px;
+  letter-spacing: .22em;
+  text-transform: uppercase;
+  color: var(--tp-muted);
+}
+
+.tp-title {
+  margin: 0;
+  font-weight: 800;
+  font-size: 26px;
+  line-height: 1.1;
+}
+
+.tp-title-primary {
+  color: var(--tp-primary);
+}
+
+.tp-icon-btn {
+  --color: var(--tp-muted);
+  --padding-start: 10px;
+  --padding-end: 10px;
+  border-radius: 12px;
+  background: rgba(255,255,255,0.06);
+}
+
+/* Centro */
+.tp-center {
+  position: relative;
+  z-index: 2;
+  min-height: calc(100vh - 250px);
+  display: grid;
+  place-items: center;
+  padding: 10px 18px 30px;
+}
+
+/* Logo flotante encima del card */
+.tp-logo-float {
+  width: 400px;          // ⬅️ más grande
+  height: 110px;
+  border-radius: 26px;   // ⬅️ más suave
+  margin-bottom: -55px;  // ⬅️ lo sube más sobre el card
+}
+
+.tp-logo-float img {
+  width: 390px;           // ⬅️ logo más grande
+  height: 90px;
+  object-fit: contain;
+}
+
+/* Card */
+.tp-card {
+  width: 100%;
+  max-width: 420px;
+  background: rgba(42,45,49,0.92);
+  border: 1px solid var(--tp-border);
+  border-radius: 18px;
+  box-shadow: var(--tp-shadow);
+  padding: 28px 18px 18px;
+  backdrop-filter: blur(10px);
+}
+
+.tp-card-head {
+  text-align: center;
+  margin-top: 18px; /* para compensar logo flotante */
+  margin-bottom: 14px;
+}
+
+.tp-card-head h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+  color: var(--tp-muted);
+}
+
+.tp-card-head p {
+  margin: 8px 0 0;
+  font-size: 12px;
+  color: var(--tp-muted);
+}
+
+/* Inputs */
+.tp-item {
+  margin-top: 10px;
+  border-radius: 14px;
+  border: 1px solid var(--tp-border);
+  background: var(--tp-input);
+  overflow: hidden;
+
+  --background: transparent;
+  --padding-start: 12px;
+  --inner-padding-end: 12px;
+}
+
+ion-label {
+  color: var(--tp-muted) !important;
+  font-size: 12px !important;
+}
+
+ion-input {
+  color: var(--tp-text) !important;
+}
+
+.tp-eye {
+  --color: var(--tp-muted);
+}
+
+.tp-error {
+  margin: 10px 2px 0;
+  font-size: 12px;
+  color: #ffb4b4;
+}
+
+/* Botón */
+.tp-submit {
+  margin-top: 14px;
+  --background: var(--tp-primary);
+  --color: #101114;
+  font-weight: 800;
+  height: 46px;
+  border-radius: 14px;
+}
+
+.tp-spinner {
+  margin-right: 10px;
+}
+
+/* Footer */
+.tp-foot {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: var(--tp-muted);
+  opacity: 0.8;
+  pointer-events: none; /* evita pulsaciones accidentales */
+}

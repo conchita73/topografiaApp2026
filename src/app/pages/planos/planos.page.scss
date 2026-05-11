@@ -1,0 +1,172 @@
+/* =============== */
+/*   CONTENEDOR    */
+/* =============== */
+.topografia-content {
+  --padding-top: 10px;
+}
+
+/* ===================== */
+/*   TÍTULO DE PÁGINA    */
+/* ===================== */
+
+/* WRAPPER del título con back */
+.page-title-wrapper {
+  display: flex;
+  align-items: center;
+  margin-bottom: 6px;
+}
+
+/* Botón atrás */
+.back-btn {
+  --padding-start: 0;
+  --padding-end: 0;
+  --padding-top: 0;
+  --padding-bottom: 0;
+  margin-left: 4px;
+
+  ion-icon {
+    font-size: 20px;
+    color: var(--ion-color-gold);
+  }
+}
+
+/* Esto permite que el título quede centrado aunque haya botón a la izq */
+.page-title-block {
+  flex: 1;
+  transform: translateX(-14px); /* compensa el ancho del botón atrás */
+}
+
+/* TÍTULO (igual que losas) */
+.page-title {
+  text-align: center;
+  color: var(--ion-color-gold);
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: 0.6px;
+  margin-bottom: 6px;
+  text-transform: uppercase;
+}
+
+
+.page-subtitle {
+  font-size: 12px;
+  color: rgba(201, 162, 77, 0.75);
+  margin-top: 2px;
+}
+
+/* Separador (igual que losas) */
+.page-title::after {
+  content: '';
+  display: block;
+  width: 60%;
+  height: 1px;
+  margin: 8px auto 14px;
+  background: rgba(201, 162, 77, 0.35);
+}
+
+/* =============== */
+/*     LOADER      */
+/* =============== */
+.center-spinner {
+  display: block;
+  margin: 34px auto;
+}
+
+/* ===================== */
+/*   MENSAJE VACÍO       */
+/* ===================== */
+.empty-msg {
+  text-align: center;
+  padding: 22px 14px;
+
+  ion-icon {
+    display: block;
+    margin: 0 auto 10px;
+  }
+
+  p {
+    margin: 0;
+    font-size: 0.95rem;
+    color: var(--ion-color-medium);
+  }
+}
+
+/* ===================== */
+/*     LISTA LIMPIA      */
+/* ===================== */
+ion-list {
+  margin-top: 6px;
+  background: transparent;
+}
+
+/* =================================== */
+/*   ITEM ESTILO PAISAJE (TARJETA)       */
+/* =================================== */
+.plano-item {
+  margin: 10px 6px;
+  border-radius: 14px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.08);
+  --background: #fff;
+  --padding-start: 12px;
+  --inner-padding-end: 10px;
+  --min-height: 76px;
+
+  transition: transform 0.12s ease, box-shadow 0.12s ease;
+}
+
+.plano-item:active {
+  transform: scale(0.985);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+}
+
+/* ===================== */
+/*      AVATAR ICONO     */
+/* ===================== */
+.plano-item ion-avatar {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: rgba(var(--ion-color-primary-rgb), 0.10);
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* ===================== */
+/*        TEXTO          */
+/* ===================== */
+.plano-item ion-label h2 {
+  font-size: 1rem;
+  font-weight: 700;
+  margin: 0 0 4px 0;
+  color: var(--ion-color-dark);
+}
+
+.plano-item ion-label p {
+  font-size: 0.8rem;
+  color: var(--ion-color-medium);
+  margin: 0;
+
+  /* que no se desborde (como Losas) */
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-width: 220px;
+}
+
+/* ===================== */
+/*      ACCIONES         */
+/* ===================== */
+.plano-item ion-buttons {
+  display: flex;
+  gap: 6px;
+}
+
+.plano-item ion-button {
+  --padding-start: 6px;
+  --padding-end: 6px;
+}
+
+
+

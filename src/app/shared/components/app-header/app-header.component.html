@@ -1,0 +1,145 @@
+<ion-header>
+  <ion-toolbar class="tp-toolbar">
+
+    <!-- IZQUIERDA -->
+    <ion-buttons slot="start" color="gold">
+     <ion-button *ngIf="showWorkMenu" [id]="obraMenuBtnId" fill="clear" class="tp-icon-btn">
+  <ion-icon name="menu-outline" slot="icon-only" color="gold"></ion-icon>
+</ion-button>
+
+      <!-- ✅ Popover menú de la obra -->
+  <ion-popover
+  *ngIf="showWorkMenu"
+  #obraPopover
+  [trigger]="obraMenuBtnId"
+  [dismissOnSelect]="false"
+  side="bottom"
+  alignment="start"
+  (ionPopoverDidPresent)="closeTramo()">
+
+        <ng-template>
+          <ion-content class="ion-padding">
+            <div class="tp-pop-title">{{ title }}</div>
+
+            <ion-list lines="none" class="tp-pop-list">
+
+              <!-- Obras -->
+              <ion-item button detail="false"
+                        routerLink="/obras"
+                        (click)="onNavFromPopover()">
+                <ion-icon name="map-outline" slot="start"></ion-icon>
+                <ion-label>Obras</ion-label>
+              </ion-item>
+
+              <!-- Tramos (cabecera) -->
+            <ion-item button detail="false" lines="full"
+          class="tp-pop-section"
+          (click)="$event.stopPropagation(); toggleTramos()">
+  <ion-icon name="trail-sign-outline" slot="start"></ion-icon>
+  <ion-label>Tramos</ion-label>
+  <ion-icon
+    [name]="tramosExpanded ? 'chevron-up-outline' : 'chevron-down-outline'"
+    slot="end">
+  </ion-icon>
+</ion-item>
+<ng-container *ngIf="tramosExpanded">
+
+              <!-- Lista de tramos -->
+              <ng-container *ngFor="let tramo of tramos">
+                <ion-item button detail="false"   class="tp-tramo-item"
+                          (click)="$event.stopPropagation(); toggleTramo(tramo.id)">
+                  <ion-icon name="trail-sign-outline" slot="start"></ion-icon>
+                  <ion-label>{{ tramo.nombre }}</ion-label>
+                  <ion-icon
+                    [name]="expandedTramoId === tramo.id ? 'chevron-up-outline' : 'chevron-down-outline'"
+                    slot="end">
+                  </ion-icon>
+                </ion-item>
+
+                <!-- Submenú Losas / Pilotes -->
+                <div class="tp-submenu" *ngIf="expandedTramoId === tramo.id">
+                  <ion-item button detail="false"
+                            [routerLink]="['/losas', tramo.id]"
+                            [queryParams]="{ obraId: obraId }"
+                            (click)="onNavFromPopover()">
+                    <ion-icon name="layers-outline" slot="start"></ion-icon>
+                    <ion-label>Losas</ion-label>
+                  </ion-item>
+
+                  <ion-item button detail="false"
+                            [routerLink]="['/pilotes', tramo.id]"
+                            [queryParams]="{ obraId: obraId }"
+                            (click)="onNavFromPopover()">
+                    <ion-icon name="hardware-chip-outline" slot="start"></ion-icon>
+                    <ion-label>Pilotes</ion-label>
+                  </ion-item>
+                </div>
+              </ng-container>
+              </ng-container>
+
+              <!-- Otros accesos -->
+              <ion-item button detail="false"
+               [routerLink]="['/paisajes', obraId]"
+                        (click)=" onNavFromPopover()">
+                <ion-icon name="image-outline" slot="start"></ion-icon>
+                <ion-label>Paisajes</ion-label>
+              </ion-item>
+
+              <ion-item button detail="false"
+                        [routerLink]="['/planos', obraId]"
+                        (click)="onNavFromPopover()">
+                <ion-icon name="document-text-outline" slot="start"></ion-icon>
+                <ion-label>Planos</ion-label>
+              </ion-item>
+
+              <ion-item button detail="false"
+                        [routerLink]="['/servicios', obraId]"
+                        (click)="onNavFromPopover()">
+                <ion-icon name="construct-outline" slot="start"></ion-icon>
+                <ion-label>Servicios afectados</ion-label>
+              </ion-item>
+
+              <ion-item button detail="false"
+                        (click)="onScrollTo('aparatos'); onNavFromPopover()">
+                <ion-icon name="cog-outline" slot="start"></ion-icon>
+                <ion-label>Aparatos</ion-label>
+              </ion-item>
+
+            </ion-list>
+          </ion-content>
+        </ng-template>
+      </ion-popover>
+    </ion-buttons>
+
+   
+    
+    <!-- DERECHA: usuario -->
+    <ion-buttons slot="end">
+      <ion-button [id]="userPopoverBtnId" fill="clear">
+        <div class="avatar">{{ initials }}</div>
+      </ion-button>
+
+      <ion-popover [trigger]="userPopoverBtnId" dismissOnSelect="true" side="bottom" alignment="end">
+        <ng-template>
+          <ion-content class="ion-padding">
+            <div class="user-box">
+            
+              <div class="user-info">
+                <div class="name">{{ userName }}</div>
+              </div>
+            </div>
+
+            <ion-list lines="none">
+              <ion-item button detail="false" (click)="logout()">
+                <ion-icon name="log-out-outline" slot="start"></ion-icon>
+                <ion-label>Cerrar sesión</ion-label>
+              </ion-item>
+            </ion-list>
+          </ion-content>
+        </ng-template>
+      </ion-popover>
+    </ion-buttons>
+
+  </ion-toolbar>
+</ion-header>
+

@@ -1,0 +1,132 @@
+.tp-page {
+  --background: #2d2e32; /* background-dark */
+}
+.tp-bg {
+  position: relative;
+  min-height: 100%;
+  padding: 14px;
+}
+
+
+.tp-watermark {
+  position: absolute;
+  top: 18%;
+  right: -12%;
+  width:300px;
+  opacity: 0.05;
+  transform: rotate(-15deg);
+  pointer-events: none;
+}
+
+.tp-section {
+  padding: 14px 16px 22px;
+}
+
+.tp-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  margin-bottom: 10px;
+}
+
+.tp-section-title {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+  color: #f1f5f9;
+}
+
+.tp-link {
+  --color: #b08d57; /* primary */
+  font-size: 13px;
+  font-weight: 600;
+  height: 28px;
+}
+
+.tp-list {
+  display: grid;
+  gap: 12px;
+}
+
+.tp-card {
+  width: 100%;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+
+  padding: 14px;
+  border-radius: 16px;
+
+  background: #2a2d31; /* surface-dark */
+  border: 1px solid rgba(148, 163, 184, 0.15);
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.25);
+
+  text-align: left;
+  appearance: none;
+  -webkit-appearance: none;
+}
+
+.tp-card:active {
+  transform: scale(0.99);
+}
+
+.tp-card-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 12px;
+  display: grid;
+  place-items: center;
+
+  background: rgba(176, 141, 87, 0.12); /* primary/10 */
+  color: #b08d57;
+  flex: 0 0 auto;
+
+  ion-icon {
+    font-size: 22px;
+  }
+}
+
+.tp-card-body {
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.tp-card-title {
+  font-size: 16px;
+  font-weight: 700;
+  color: #f8fafc;
+  line-height: 1.2;
+
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tp-card-sub {
+  margin-top: 4px;
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: rgba(148, 163, 184, 0.8);
+}
+
+.tp-card-right {
+  color: rgba(148, 163, 184, 0.9);
+
+  ion-icon {
+    font-size: 18px;
+  }
+}
+
+.tp-foot {
+  position: absolute;
+  bottom: 16px;
+  left: 0;
+  right: 0;
+  text-align: center;
+  font-size: 11px;
+  color: #ffffff;
+  opacity: 0.8;
+  pointer-events: none; /* evita pulsaciones accidentales */
+}

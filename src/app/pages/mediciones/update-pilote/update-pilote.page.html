@@ -1,0 +1,154 @@
+<app-header
+  [title]="title"
+  [userName]="userName"
+  [showBack]="true"
+  [backHref]="backHref"
+  [showWorkMenu]="true"
+  [obraId]="obraId"
+  [tramos]="tramos">
+</app-header>
+
+<ion-content class="ion-padding update-pilote-content" *ngIf="pilote">
+
+  <!-- TÍTULO -->
+  <div class="page-title-wrapper">
+    <ion-button fill="clear" class="back-btn" (click)="goBack()">
+      <ion-icon name="arrow-back-outline"></ion-icon>
+    </ion-button>
+
+    <div class="page-title-block">
+      <div class="page-title">
+        PILOTE # {{ pilote?.numPilote }}
+        <div class="page-subtitle">
+          <ng-container *ngIf="pilote?.losa">
+            {{ pilote.losa.codLosa }} •
+          </ng-container>
+          PK {{ pilote?.pk }}
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- DATOS DEL PILOTE -->
+  <ion-card class="info-card">
+    <ion-card-header>
+      <ion-card-title>Datos del Pilote</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <div class="info-block">
+        <div class="info-row">
+          <strong>Pilote Nº</strong> {{ pilote.numPilote }}
+          <span class="sep">•</span>
+          <span>{{ pilote.user?.name || '—' }}</span>
+        </div>
+
+        <div class="info-row" *ngIf="pilote.losa">
+          <strong>Losa:</strong> {{ pilote.losa?.codLosa || '—' }}
+        </div>
+
+        <div class="info-row">
+          <strong>Plano:</strong> {{ pilote.plano?.nombre || '—' }}
+          <span class="sep">•</span>
+          <strong>Páginas:</strong> {{ pilote.paginas || '—' }}
+        </div>
+
+        <div class="info-row">
+          <strong>Estación:</strong> {{ pilote.estacion?.nombre || '—' }}
+          <span class="sep">•</span>
+          <strong>Medición:</strong> {{ pilote.medicion || '—' }}
+        </div>
+
+        <div class="info-row">
+          <strong>Margen:</strong> {{ pilote.margen || '—' }}
+          <span class="sep">•</span>
+          <strong>Diámetro:</strong> {{ pilote.diametro || '—' }}
+          <span class="sep">•</span>
+          <strong>PK:</strong> {{ pilote.pk || '—' }}
+        </div>
+
+        <div class="info-row">
+          <strong>Distancia:</strong> {{ pilote.distancia || '—' }}
+          <span class="sep">•</span>
+          <strong>Altura:</strong> {{ pilote.altura || '—' }}
+        </div>
+      </div>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- COORDENADAS TEÓRICAS -->
+  <ion-card class="info-card">
+    <ion-card-header>
+      <ion-card-title>Coordenadas de Proyecto (Teóricas)</ion-card-title>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-grid class="grid-view">
+        <ion-row>
+          <ion-col class="label">X-Proyecto</ion-col>
+          <ion-col class="value">{{ pilote.xproyecto }}</ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col class="label">Y-Proyecto</ion-col>
+          <ion-col class="value">{{ pilote.yproyecto }}</ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col class="label">Coronación (Pro)</ion-col>
+          <ion-col class="value">{{ pilote.coronacionpro }}</ion-col>
+        </ion-row>
+
+        <ion-row>
+          <ion-col class="label">Fundación (Pro)</ion-col>
+          <ion-col class="value">{{ pilote.fundacionpro }}</ion-col>
+        </ion-row>
+      </ion-grid>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- CAMPOS EDITABLES -->
+  <ion-card class="edit-card">
+    <ion-card-header>
+      <ion-card-title>Valores Medidos en Campo</ion-card-title>
+      <ion-card-subtitle>Introduce tus mediciones reales</ion-card-subtitle>
+    </ion-card-header>
+
+    <ion-card-content>
+      <ion-item class="input-item" lines="none">
+        <ion-label position="floating">X Terreno</ion-label>
+        <ion-input type="number" [(ngModel)]="pilote.xterreno"></ion-input>
+      </ion-item>
+
+      <ion-item class="input-item" lines="none">
+        <ion-label position="floating">Y Terreno</ion-label>
+        <ion-input type="number" [(ngModel)]="pilote.yterreno"></ion-input>
+      </ion-item>
+
+      <ion-item class="input-item" lines="none">
+        <ion-label position="floating">⛰️ Coronación</ion-label>
+        <ion-input type="number" [(ngModel)]="pilote.coronacion"></ion-input>
+      </ion-item>
+
+      <ion-item class="input-item" lines="none">
+        <ion-label position="floating">Fundación</ion-label>
+        <ion-input type="number" [(ngModel)]="pilote.fundacion"></ion-input>
+      </ion-item>
+
+      <ion-item class="input-item" lines="none">
+        <ion-label position="floating">Observaciones</ion-label>
+        <ion-textarea rows="4" autoGrow="true" [(ngModel)]="pilote.observaciones"></ion-textarea>
+      </ion-item>
+    </ion-card-content>
+  </ion-card>
+
+  <!-- Botón sticky -->
+  <div class="save-bar">
+    <ion-button class="save-btn" expand="block" (click)="guardarCambios()">
+      <ion-icon slot="start" name="save-outline"></ion-icon>
+      Guardar cambios
+    </ion-button>
+  </div>
+
+</ion-content>
+<app-footer [obraId]="obraId"></app-footer>
