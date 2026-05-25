@@ -46,7 +46,7 @@ export class UpdateLinealosaPage implements OnInit {
     this.obraId = obra?.id;
     this.title = obra.nombre;
 
-    console.log('🧱 Línea de losa ID:', this.lineaId);
+   // console.log('Línea de losa ID:', this.lineaId);
     this.cargarLinea();
   }
 
@@ -56,12 +56,12 @@ export class UpdateLinealosaPage implements OnInit {
 
     this.obrasService.getLineaLosa(this.lineaId).subscribe({
       next: (data: Linealosa) => {
-        console.log('Línea cruda del backend:', data);
+        //console.log('Línea cruda del backend:', data);
         this.linealosa = data;
         loading.dismiss();
       },
       error: (err) => {
-        console.error('❌ Error al cargar línea:', err);
+        console.error('Error al cargar línea:', err);
         loading.dismiss();
       },
     });
@@ -71,7 +71,7 @@ export class UpdateLinealosaPage implements OnInit {
     const loading = await this.loadingCtrl.create({ message: 'Guardando cambios...' });
     await loading.present();
 
-    // 🔥 Solo enviamos los campos modificables en obra
+    // Solo enviamos los campos modificables en obra
     const datosActualizados: any= {};
       datosActualizados.ai_cc = this.linealosa.ai_cc;
       datosActualizados.pm1_cc= this.linealosa.pm1_cc;
@@ -80,14 +80,14 @@ export class UpdateLinealosaPage implements OnInit {
       datosActualizados.ad_cc= this.linealosa.ad_cc;
 
     // ===========================
-    // 🔵 1. Hay conexión
+    //  1. Hay conexión
     // ===========================
     if (this.networkService.isOnlineSync()) {
       this.obrasService.updateLineaLosa(this.lineaId, datosActualizados).subscribe({
         next: async () => {
           await loading.dismiss();
           const toastOK = await this.toastCtrl.create({
-            message: '✅ Datos actualizados correctamente',
+            message: 'Datos actualizados correctamente',
             duration: 2000,
             color: 'gold',
           });
@@ -99,7 +99,7 @@ export class UpdateLinealosaPage implements OnInit {
           await loading.dismiss();
           console.error(err);
           const toastError = await this.toastCtrl.create({
-            message: '❌ Error al guardar cambios',
+            message: 'Error al guardar cambios',
             duration: 2000,
             color: 'danger',
           });
@@ -111,7 +111,7 @@ export class UpdateLinealosaPage implements OnInit {
     }
 
     // ===========================
-    // 🔴 2. SIN conexión → Guardar en cola
+    // 2. SIN conexión → Guardar en cola
     // ===========================
     const queueItem = {
       type: 'linealosa-update',
@@ -124,7 +124,7 @@ export class UpdateLinealosaPage implements OnInit {
     await loading.dismiss();
 
     const toast = await this.toastCtrl.create({
-      message: '📡 Sin conexión. Cambios guardados offline.',
+      message: 'Sin conexión. Cambios guardados offline.',
       duration: 2500,
       color: 'warning',
     });

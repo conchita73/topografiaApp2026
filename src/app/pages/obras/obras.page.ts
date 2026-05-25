@@ -32,25 +32,7 @@ export class ObrasPage implements OnInit {
     this.cargarUsuarioYObras();
   }
 
-  /*cargarUsuarioYObras() {
-    this.authService.user().subscribe({
-      next: (user) => {
-        console.log('Usuario cargado:', user);
 
-        //  Ajustamos según el formato real que devuelva tu API
-        this.userName = user.name || user.user?.name || 'Sin nombre';
-        this.userId = user.id || user.user?.id || null;
-
-        // 🔹 Cargamos todas las obras (temporalmente)
-        this.obras$ = this.obrasService.getObras().pipe(
-          tap((obras) => console.log('Obras cargadas:', obras))
-        );
-      },
-      error: (err) => {
-        console.error('Error al cargar usuario:', err);
-      },
-    });
-  }*/
  cargarUsuarioYObras() {
   this.authService.user().subscribe({
     next: (user) => {
@@ -82,28 +64,6 @@ private cargarObras() {
     tap(obras => console.log('Obras cargadas:', obras))
   );
 }
-
-
-    // ✅ Cuando tocas una obra, se despliegan sus tramos
-/*  toggleTramos(obraId: number) {
-    if (this.obraSelId === obraId) {
-      this.obraSelId = null; // si está abierta, la cierra
-    } else {
-      this.obraSelId = obraId;
-
-      // Carga tramos solo si no están ya cargados
-      if (!this.tramos[obraId]) {
-        this.obrasService.getTramos(obraId).subscribe({
-          next: (tramos) => {
-            this.tramos[obraId] = tramos;
-            console.log('Tramos cargados:', tramos);
-          },
-          error: (err) => console.error('Error al cargar tramos:', err),
-        });
-      }
-    }
-  }*/
- //Al pinchar un tramo navegamos al menú del tramo
 
 }
 

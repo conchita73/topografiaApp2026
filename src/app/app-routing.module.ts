@@ -60,7 +60,7 @@ const routes: Routes = [
     ]
   },
 
-  // 🔹 Añadir nueva obra
+  // Añadir nueva obra
   /*{
     path: 'add-obra',
     loadChildren: () => import('@pages/add-obra/add-obra.module').then(m => m.AddObraPageModule)
@@ -114,41 +114,34 @@ const routes: Routes = [
   /**
    * PAISAJE
    */
-  /* {
-  path: 'paisajes/:id',
-  loadChildren: () => import('./pages/paisajes/paisajes.module').then(m => m.PaisajesPageModule),
-   canActivate: [AuthGuard],
 
-},*/
-  // 🔹 Módulo de planos
- /*{
-    path: 'planos',
-    loadChildren: () => import('@pages/planos/planos.module').then(m => m.PlanosPageModule)
-  },*/
+
    {
     path: 'paisajes/:obraId',
     loadChildren: () => import('@pages/paisajes/paisajes.module').then(m => m.PaisajesPageModule),
   canActivate: [AuthGuard]
   },
+  //PLANOS
   {
     path: 'planos/:obraId',
     loadChildren: () => import('@pages/planos/planos.module').then(m => m.PlanosPageModule),
   canActivate: [AuthGuard]
   },
+  //SERVICIOS
   {
   path: 'servicios/:obraId',
   loadChildren: () => import('./pages/servicios/servicios.module').then(m => m.ServiciosPageModule),
   canActivate: [AuthGuard]
 },
 
-  // 🔹 Login directo (por compatibilidad)
+  // Login directo (por compatibilidad)
   {
     path: 'login',
     //loadChildren: () => import('@pages/login/login.module').then(m => m.LoginPageModule)
      redirectTo: 'auth/login',
   pathMatch: 'full'
   },
-  // 🔹 Ruta comodín (404)
+  // Ruta comodín (404)
   {
     path: '**',
     redirectTo: 'auth/login'

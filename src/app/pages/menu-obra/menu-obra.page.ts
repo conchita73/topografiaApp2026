@@ -66,7 +66,7 @@ export class MenuObraPage implements OnInit {
     this.userId = user.id ?? 0;
   },
   error: (err) => {
-    console.error('❌ Error cargando usuario:', err);
+    console.error('Error cargando usuario:', err);
     this.router.navigate(['/login']); // si quieres
   }
 });

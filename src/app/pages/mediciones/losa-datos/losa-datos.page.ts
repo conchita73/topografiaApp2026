@@ -15,7 +15,7 @@ export class LosaDatosPage implements OnInit {
   losaId!: number;
   losa$!: Observable<Losa>;
 
-    // ✅ Para app-header
+    //  Para app-header
   obraId!: number;
   tramos: Tramo[] = [];
   userName = '';
@@ -38,7 +38,7 @@ export class LosaDatosPage implements OnInit {
    /* this.usuario = JSON.parse(localStorage.getItem('user') || '{}');
     this.obra = JSON.parse(localStorage.getItem('obra') || '{}');
     this.tramo = JSON.parse(localStorage.getItem('tramo') || '{}');*/
-      // ✅ userName desde localStorage
+      // userName desde localStorage
 
         ngOnInit(): void {
     const userStr = localStorage.getItem('user');
@@ -52,7 +52,7 @@ export class LosaDatosPage implements OnInit {
     }
 
 
-   // ✅ obraId + title desde localStorage obra
+   //  obraId + title desde localStorage obra
     const obraStr = localStorage.getItem('obra');
     if (obraStr) {
       try {
@@ -64,14 +64,14 @@ export class LosaDatosPage implements OnInit {
         this.title = 'Obra';
       }
     }
-       // ✅ tramos desde ObrasService (memoria/localStorage)
+       // tramos desde ObrasService (memoria/localStorage)
     this.tramos = this.obrasService.getTramosActuales();
 
-    // ✅ Losa ID de la ruta
+    // Losa ID de la ruta
     this.losaId = Number(this.route.snapshot.paramMap.get('losaId'));
     console.log('📍 Losa ID:', this.losaId);
 
-    // ✅ Cargar los datos de la losa (con linealosas)
+    //  Cargar los datos de la losa (con linealosas)
     this.losa$ = this.obrasService.getLosa(this.losaId).pipe(
       tap((losa) => console.log('🧱 Datos de losa:', losa, 'Linealosas:', losa.linealosas))
     );
@@ -83,7 +83,7 @@ export class LosaDatosPage implements OnInit {
     this.router.navigate(['/update-linealosa', lineaId]);
   }
 
-  // ✅ Para el evento del header
+  //  Para el evento del header
   irAPaisajes(): void {
     this.router.navigate(['/paisajes', this.obraId]);
   }
@@ -98,22 +98,7 @@ export class LosaDatosPage implements OnInit {
 
 
 
- /*ngOnInit() {
-    this.losaId = Number(this.route.snapshot.paramMap.get('losaId'));
-    console.log('📍 Losa ID:', this.losaId);
 
-    // 🔹 Cargar la losa completa con sus líneas asociadas
-    this.losa$ = this.obrasService.getLosa(this.losaId).pipe(
-      tap((losa) => console.log('🧱 Datos de losa:', losa, 'Linealosas:', losa.linealosas)
-   )
-    );
-  }
-
-  // 🔹 Ir al formulario de edición de una línea (sin modal)
-  /*editarLinea(lineaId: number) {
-    console.log('➡️ Editar línea con ID:', lineaId);
-    this.router.navigate(['/update-linealosa', lineaId]);
-  }*/
 }
 
 

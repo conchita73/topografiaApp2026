@@ -7,7 +7,7 @@ import { AuthService } from 'src/app/core/services/auth.service';
   styleUrls: ['home.page.scss'],
 })
 export class HomePage implements OnInit {
-  userName = ''; // ✅ inicialización correcta
+  userName = ''; // inicialización correcta
 
   constructor(private authService: AuthService) {}
 

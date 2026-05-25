@@ -13,12 +13,12 @@ export class NetworkService {
     this.initNetworkListener();
   }
 
-  // 🔵 Para usar como Observable si quieres suscribirte
+  // Para usar como Observable si quieres suscribirte
   isOnline(): Observable<boolean> {
     return this.networkStatus.asObservable();
   }
 
-  // 🔵 Para hacer una comprobación rápida (true/false)
+  // Para hacer una comprobación rápida (true/false)
   isOnlineSync(): boolean {
     return this.networkStatus.value;
   }

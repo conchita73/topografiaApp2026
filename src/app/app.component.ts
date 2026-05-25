@@ -1,6 +1,7 @@
 import { HttpClient } from '@angular/common/http';
 import { Component } from '@angular/core';
 import { Router, Event } from '@angular/router';
+import { SyncService } from './core/services/sync.service';
 
 @Component({
   selector: 'app-root',
@@ -14,9 +15,9 @@ import { Router, Event } from '@angular/router';
 }*/
 export class AppComponent {
 
-  constructor(private router: Router) {
+  constructor(private router: Router, private syncService: SyncService) {
 
-    // 🔥 LOG DE TODA LA NAVEGACIÓN
+    // LOG DE TODA LA NAVEGACIÓN
     this.router.events.subscribe((event: Event) => {
       //console.log('ROUTER EVENT:', event);
     });

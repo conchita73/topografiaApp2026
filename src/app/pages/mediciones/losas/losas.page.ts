@@ -33,47 +33,47 @@ export class LosasPage implements OnInit {
   ) {}
 
   ngOnInit() {
-    // 🔹 Recuperar parámetros de la URL
+    //  Recuperar parámetros de la URL
     this.tramoId = Number(this.route.snapshot.paramMap.get('tramoId'));
     this.obraId = Number(this.route.snapshot.queryParamMap.get('obraId'));
     this.tramos = this.obrasService.getTramosActuales();
 
 
-    console.log('📍 Tramo ID:', this.tramoId);
-    console.log('📍 Obra ID:', this.obraId);
+   /* console.log(' Tramo ID:', this.tramoId);
+    console.log(' Obra ID:', this.obraId);*/
 
-    // 🔹 Recuperar usuario desde localStorage
+    //  Recuperar usuario desde localStorage
     this.usuario = JSON.parse(localStorage.getItem('user') || '{}');
 
-    // 🔹 Cargar datos de la obra
+    //  Cargar datos de la obra
     if (this.obraId) {
       this.obrasService.getObra(this.obraId).subscribe({
         next: (data) => {
           this.obra = data;
-          console.log('✅ Obra cargada:', this.obra);
+        //  console.log(' Obra cargada:', this.obra);
         },
-        error: (err) => console.error('❌ Error al cargar obra:', err),
+        error: (err) => console.error(' Error al cargar obra:', err),
       });
     }
 
-    // 🔹 Cargar datos del tramo y sus losas
+    //  Cargar datos del tramo y sus losas
     if (this.tramoId) {
       this.obrasService.getTramo(this.tramoId).subscribe({
         next: (data) => {
           this.tramo = data;
-          console.log('✅ Tramo cargado:', this.tramo);
+          //console.log(' Tramo cargado:', this.tramo);
         },
-        error: (err) => console.error('❌ Error al cargar tramo:', err),
+        error: (err) => console.error('Error al cargar tramo:', err),
       });
 
       this.cargarLosas();
     }
   }
 
-  // 🔹 Cargar losas del tramo seleccionado
+  //  Cargar losas del tramo seleccionado
   cargarLosas() {
     this.losas$ = this.obrasService.getLosas(this.tramoId).pipe(
-      tap((losas) => console.log('🧱 Losas cargadas:', losas))
+      tap((losas) => console.log('Losas cargadas:', losas))
     );
   }
 

@@ -95,11 +95,11 @@ export class UpdatePilotePage implements OnInit {
 
       this.cargando = false;
     } catch (err) {
-      console.error('❌ Error cargando pilote:', err);
+      console.error('Error cargando pilote:', err);
       this.cargando = false;
 
       const toast = await this.toastCtrl.create({
-        message: '❌ No se pudo cargar el pilote',
+        message: ' No se pudo cargar el pilote',
         duration: 2000,
         color: 'danger',
       });
@@ -122,7 +122,7 @@ export class UpdatePilotePage implements OnInit {
       observaciones: this.pilote.observaciones,
     };
 
-    // 🔴 SIN conexión → cola offline
+    // SIN conexión → cola offline
     if (!this.networkService.isOnlineSync()) {
       await this.storageService.addToQueue({
         type: 'pilote-update',
@@ -131,7 +131,7 @@ export class UpdatePilotePage implements OnInit {
       });
 
       const toast = await this.toastCtrl.create({
-        message: '📡 Sin conexión. Cambios guardados offline.',
+        message: 'Sin conexión. Cambios guardados offline.',
         duration: 2200,
         color: 'warning',
       });
@@ -141,7 +141,7 @@ export class UpdatePilotePage implements OnInit {
       return;
     }
 
-    // 🔵 CON conexión → guardar en API
+    // CON conexión → guardar en API
     const loading = await this.loadingCtrl.create({ message: 'Guardando cambios...' });
     await loading.present();
 
@@ -149,7 +149,7 @@ export class UpdatePilotePage implements OnInit {
       await lastValueFrom(this.obrasService.updatePilote(this.piloteId, datosActualizados));
 
       const toastOK = await this.toastCtrl.create({
-        message: '✅ Pilote actualizado correctamente',
+        message: 'Pilote actualizado correctamente',
         duration: 2000,
         color: 'success',
       });
@@ -157,7 +157,7 @@ export class UpdatePilotePage implements OnInit {
 
       this.goBack();
     } catch (error) {
-      console.error('❌ Error al actualizar pilote:', error);
+      console.error('Error al actualizar pilote:', error);
 
       // guardamos también en cola por seguridad
       await this.storageService.addToQueue({
@@ -167,7 +167,7 @@ export class UpdatePilotePage implements OnInit {
       });
 
       const toastError = await this.toastCtrl.create({
-        message: '⚠ Error al actualizar. Guardado en cola offline.',
+        message: 'Error al actualizar. Guardado en cola offline.',
         duration: 2200,
         color: 'danger',
       });

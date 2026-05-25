@@ -35,7 +35,7 @@ export class PilotesPage implements OnInit {
 
   ngOnInit(): void {
     this.tramoId = Number(this.route.snapshot.paramMap.get('tramoId'));
-    console.log('📌 TRAMO ID:', this.tramoId);
+    //console.log(' TRAMO ID:', this.tramoId);
 
     // Usuario desde localstorage (igual que en header)
     const userStr = localStorage.getItem('user');
@@ -48,10 +48,10 @@ export class PilotesPage implements OnInit {
       }
     }
 
-    // ✅ Tramos desde ObrasService (los guardaste en MenuObraPage)
+    //  Tramos desde ObrasService (los guardaste en MenuObraPage)
     this.tramos = this.obrasService.getTramosActuales?.() ?? [];
 
-    // ✅ Cargar Tramo + Obra
+    //  Cargar Tramo + Obra
     this.obrasService.getTramo(this.tramoId).subscribe({
       next: (tramo) => {
         this.tramo = tramo;
@@ -61,13 +61,13 @@ export class PilotesPage implements OnInit {
         // por si quieres “persistir” la obra actual
         localStorage.setItem('obra', JSON.stringify(this.obra));
 
-        console.log('🟦 Tramo cargado:', this.tramo);
-        console.log('🟧 Obra cargada:', this.obra);
+       // console.log(' Tramo cargado:', this.tramo);
+        //console.log(' Obra cargada:', this.obra);
       },
-      error: (err) => console.error('❌ Error cargando tramo:', err)
+      error: (err) => console.error(' Error cargando tramo:', err)
     });
 
-    // ✅ Cargar Pilotes
+    //  Cargar Pilotes
     this.pilotes$ = this.obrasService.getPilotesByTramo(this.tramoId).pipe(
       tap(p => console.log('📘 Pilotes recibidos:', p))
     );
@@ -76,14 +76,7 @@ export class PilotesPage implements OnInit {
 
 
   // Abrir modal con detalles
-/*  async openDetailPilote(pilote: Pilote) {
-    const modal = await this.modalCtrl.create({
-      component: DetailPiloteComponent,
-      componentProps: { pilote },
-    });
 
-    await modal.present();
-  }*/
 
    goBack(): void {
     // vuelve a la pantalla anterior real
@@ -91,10 +84,7 @@ export class PilotesPage implements OnInit {
     // si prefieres volver al listado de tramos/losas, dime cuál es tu ruta real
   }
 
-  /*irAPaisajes(): void {
-    if (!this.obraId) {return;}
-    this.router.navigate(['/paisajes', this.obraId]);
-  }*/
+
 
   scrollTo(id: string): void {
     const el = document.getElementById(id);
